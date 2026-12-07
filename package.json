@@ -1,0 +1,54 @@
+{
+  "name": "dsh-session-workspace-manager",
+  "version": "0.1.2",
+  "description": "Archive-gated session deletion and workspace assignment for DeepSeek Harness.",
+  "type": "module",
+  "main": "index.js",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "lib",
+    "cordis.patch.yml",
+    "README.md",
+    "README.zh.md",
+    "CHANGELOG.md",
+    "LICENSE",
+    "icon.svg"
+  ],
+  "license": "MIT",
+  "private": true,
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Venpor/dsh-session-workspace-manager.git"
+  },
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "session",
+    "workspace",
+    "archive"
+  ],
+  "engines": {
+    "dsh": ">=0.2.2-rc.5",
+    "node": ">=24"
+  },
+  "scripts": {
+    "check": "node --check index.js && node --check client.js && node --check lib/paths.js && node --check lib/plan.js && node --check lib/inventory.js && node --check lib/service.js && node --check lib/api.js",
+    "test": "node tests/plan.mjs && node tests/trash.mjs && node tests/move.mjs"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "inject": []
+    }
+  }
+}
